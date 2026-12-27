@@ -1,0 +1,1 @@
+A modular home dashboard server accompanied by a not so modular UI.
