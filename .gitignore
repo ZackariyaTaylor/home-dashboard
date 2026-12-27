@@ -1,0 +1,98 @@
+# ===== Secrets and environment =====
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+secrets.*
+
+# ===== Node / React =====
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Build output and caches
+build/
+dist/
+out/
+.next/
+.vite/
+.parcel-cache/
+.turbo/
+.cache/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+storybook-static/
+
+# JS logs and test output
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+playwright-report/
+test-results/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Testing and tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Django / Flask
+*.log
+local_settings.py
+instance/
+staticfiles/
+celerybeat-schedule*
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# ===== Editors and OS =====
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

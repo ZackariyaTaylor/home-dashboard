@@ -1,0 +1,16 @@
+.energyDashboard {
+    height: 98vh;
+    .topHalfDashboard {
+        height: 45%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bottomHalfDashboard {
+        height: 45%;
+        display: flex;
+        justify-content: space-around;
+    }
+}
+

@@ -1,0 +1,15 @@
+services:
+  nginx:
+    image: nginx:stable
+    ports:
+      - "80:80"
+    volumes:
+      - ./ui/conf.d:/etc/nginx/conf.d:ro
+      - ./ui/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  app:
+    image: energy_monitoring_server_img:latest
+    restart: unless-stopped
