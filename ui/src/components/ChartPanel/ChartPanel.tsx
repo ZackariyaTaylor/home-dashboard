@@ -2,7 +2,7 @@
 function ChartPanel() {
     return (
         <>
-            <h1>Chart panel component</h1>
+            <p>Chart panel component</p>
         </>
     )
 }

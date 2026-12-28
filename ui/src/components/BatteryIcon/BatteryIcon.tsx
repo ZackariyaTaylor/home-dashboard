@@ -6,6 +6,9 @@ interface BatteryIconProps {
 }
 
 function BatteryIcon({ stateOfCharge }: BatteryIconProps) {
+    if (stateOfCharge > 99.8) {
+        stateOfCharge = 100
+    }
     return (
         <div className={styles.batteryIcon}>
             <div
