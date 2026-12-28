@@ -4,7 +4,6 @@ from contextlib import asynccontextmanager
 from core.manager import manager
 from api.routes.solar_system import router as ss_router
 from api.routes.air_conditioning import router as ac_router
-import asyncio
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
