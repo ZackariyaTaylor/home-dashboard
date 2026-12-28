@@ -57,12 +57,14 @@ function EnergyDashboard() {
                 <EnergyFlow solarInW={solarInW} houseLoadW={houseLoad} batteryW={batteryW} />
                 <ChartPanel />
             </div>
-            <p>
-                Last updated: {" "}
-                {lastUpdated === null ? "Never" : <time dateTime={new Date(lastUpdated).toISOString()}>
-                    {formatter.format(lastUpdated)}
-                </time>}
-            </p>
+            <div className={styles.lastUpdated}>
+                <p>
+                    Last updated: {" "}
+                    {lastUpdated === null ? "Never" : <time dateTime={new Date(lastUpdated).toISOString()}>
+                        {formatter.format(lastUpdated)}
+                    </time>}
+                </p>
+            </div>
         </div>
     )
 }
