@@ -13,14 +13,14 @@
 html, body {
     margin: 0;
     height: 100%;
-    overflow: hidden;
+    overflow: auto;
 }
 
 #root {
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: auto;
 }
 
 /* every page fills the space left over */
