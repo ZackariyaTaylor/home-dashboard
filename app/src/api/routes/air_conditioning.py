@@ -3,7 +3,6 @@ from core.manager import manager
 
 router = APIRouter(prefix="/air-conditioning")
 
-
 @router.get("/status/{ac}")
 def get_bedroom_ac_status(ac: str):
     if ac == "living-rooms":
