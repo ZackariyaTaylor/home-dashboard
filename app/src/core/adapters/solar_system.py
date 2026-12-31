@@ -3,7 +3,7 @@ import asyncio
 from dataclasses import dataclass
 from core.adapters.base_adapter import BaseAdapter, BaseDataclass
 
-SELECT_LIVE_IP = "192.168.1.56"
+SELECT_LIVE_IP = "192.168.1.252"
 
 @dataclass
 class SolarSystemStatus(BaseDataclass):
