@@ -1,9 +1,14 @@
 .navbar {
-    background-color: red;
+    background-color: #1e293b;
     display: flex;
     flex-shrink: 0;
     flex-direction: column;
-    width: 7rem;
-    height: 100%;
-    overflow: hidden;
+    width: 4rem;
+    align-items: center;
+    gap: 20px;
+    padding-top: 1rem;
+
+    a {
+        color: #cbd5e1;
+    }
 }
