@@ -1,0 +1,9 @@
+.navbar {
+    background-color: red;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    width: 7rem;
+    height: 100%;
+    overflow: hidden;
+}

@@ -23,7 +23,6 @@ html, body {
     overflow: auto;
 }
 
-/* every page fills the space left over */
 #root > main {
     flex: 1;
     min-height: 0;

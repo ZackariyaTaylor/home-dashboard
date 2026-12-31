@@ -1,9 +1,7 @@
 .energyDashboard {
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
-    font-size: 1.5rem;
-    margin: 1rem;
+    font-size: 1.4rem;
 
     .topHalfDashboard {
         min-height: 40dvh;
@@ -13,7 +11,7 @@
     }
 
     .bottomHalfDashboard {
-        flex: 1 0 auto; /* fill spare space, but never shrink below content */
+        flex: 1 0 auto;
         display: flex;
         justify-content: space-around;
 
@@ -23,6 +21,6 @@
     }
 
     .lastUpdated {
-        margin-left: 3rem;
+        font-size: 1rem;
     }
 }
