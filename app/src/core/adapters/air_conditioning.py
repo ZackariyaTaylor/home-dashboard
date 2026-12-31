@@ -43,10 +43,12 @@ class AirConditioningAdapter(BaseAdapter):
 
     async def _loop(self):
         while True:
-            ac1_status = self._ma_bedrooms.update().get("aircons", {}).get("ac1", {})
-            ac2_status = self._ma_living.update().get("aircons", {}).get("ac2", {})
+            try:
+                ac1_status = self._ma_bedrooms.update().get("aircons", {}).get("ac1", {})
+                ac2_status = self._ma_living.update().get("aircons", {}).get("ac2", {})
 
-            self.ac_bedrooms_state.update(ac1_status)
-            self.ac_living_rooms_state.update(ac2_status)
-
+                self.ac_bedrooms_state.update(ac1_status)
+                self.ac_living_rooms_state.update(ac2_status)
+            except Exception as e:
+                print(e)
             await asyncio.sleep(5)

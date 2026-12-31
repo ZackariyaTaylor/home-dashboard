@@ -37,7 +37,7 @@ export async function getAcStatus(acUnit: string): Promise<AirConditionerStatus>
 }
 
 export async function setAcState(acUnit: string, state: string) {
-  const response = await fetch(`http://192.168.1.162:8001/air-conditioning/status/${acUnit}/${state}`, {
+  const response = await fetch(`/air-conditioning/status/${acUnit}/${state}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
   });

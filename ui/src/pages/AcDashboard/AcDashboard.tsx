@@ -13,8 +13,10 @@ function AcDashboard() {
             try {
                 const livingRoomStatus = await getAcStatus("living-rooms");
                 const bedroomStatus = await getAcStatus("bedrooms");
+
                 setLivingRoomState(livingRoomStatus.info.state ?? "unknown");
                 setBedroomState(bedroomStatus.info.state ?? "unknown");
+
                 if (cancelled) return;
 
             } catch (error) {
@@ -44,8 +46,8 @@ function AcDashboard() {
             <br/><br/>
             Living room AC: {livingRoomState}
             <br/>
-            <button onClick={() => toggleAcState("living-room", "on")}>Turn on</button>
-            <button onClick={() => toggleAcState("living-room", "off")}>Turn off</button>
+            <button onClick={() => toggleAcState("living-rooms", "on")}>Turn on</button>
+            <button onClick={() => toggleAcState("living-rooms", "off")}>Turn off</button>
             <br/><br/>
             Bedroom AC: {bedroomState}
             <br/>
