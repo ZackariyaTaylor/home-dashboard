@@ -1,6 +1,27 @@
 
+export interface AirConditionerInfo {
+  countDownToOff: number | null;
+  countDownToOn: number | null;
+  fan: string | null;
+  mode: string | null;
+  name: string | null;
+  state: string | null;
+}
 
-export async function getAcStatus(acUnit: string): Promise<any> {
+export interface AirConditionerZone {
+  name: string | null;
+  error: number | null;
+  measuredTemp: number | null;
+  setTemp: number | null;
+  state: string | null;
+}
+
+export interface AirConditionerStatus {
+  info: AirConditionerInfo;
+  zones: Record<string, AirConditionerZone>;
+}
+
+export async function getAcStatus(acUnit: string): Promise<AirConditionerStatus> {
     const response = await fetch(`/air-conditioning/status/${acUnit}`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },

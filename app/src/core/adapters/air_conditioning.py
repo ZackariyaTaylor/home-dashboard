@@ -49,4 +49,4 @@ class AirConditioningAdapter(BaseAdapter):
             self.ac_bedrooms_state.update(ac1_status)
             self.ac_living_rooms_state.update(ac2_status)
 
-            await asyncio.sleep(10)
+            await asyncio.sleep(5)
