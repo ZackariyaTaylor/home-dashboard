@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { getAcStatus } from "../../services/ac_api";
+import { getAcStatus, setAcState } from "../../services/ac_api";
 
 function AcDashboard() {
-    const [livingRoomState, setLivingRoomState] = useState("off");
-    const [bedroomState, setBedroomState] = useState("off");
+    const [livingRoomState, setLivingRoomState] = useState("unknown");
+    const [bedroomState, setBedroomState] = useState("unknown");
 
     useEffect(() => {
         let cancelled = false;
@@ -13,8 +13,8 @@ function AcDashboard() {
             try {
                 const livingRoomStatus = await getAcStatus("living-rooms");
                 const bedroomStatus = await getAcStatus("bedrooms");
-                setLivingRoomState(livingRoomStatus.info.state ?? "off");
-                setBedroomState(bedroomStatus.info.state ?? "off");
+                setLivingRoomState(livingRoomStatus.info.state ?? "unknown");
+                setBedroomState(bedroomStatus.info.state ?? "unknown");
                 if (cancelled) return;
 
             } catch (error) {
@@ -34,13 +34,23 @@ function AcDashboard() {
         };
     }, []);
 
+    const toggleAcState = async (acUnit: string, state: string) => {
+        await setAcState(acUnit, state);
+    }
+
     return (
         <>
-            AC Dashboard!
-            <br></br>
+            <h1>AC Dashboard</h1>
+            <br/><br/>
             Living room AC: {livingRoomState}
-            <br></br>
+            <br/>
+            <button onClick={() => toggleAcState("living-room", "on")}>Turn on</button>
+            <button onClick={() => toggleAcState("living-room", "off")}>Turn off</button>
+            <br/><br/>
             Bedroom AC: {bedroomState}
+            <br/>
+            <button onClick={() => toggleAcState("bedrooms", "on")}>Turn on</button>
+            <button onClick={() => toggleAcState("bedrooms", "off")}>Turn off</button>
         </>
     )
 }

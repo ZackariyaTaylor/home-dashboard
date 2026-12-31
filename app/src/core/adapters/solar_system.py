@@ -54,5 +54,8 @@ class SolarSystemAdapter(BaseAdapter):
 
     async def _loop(self):
         while True:
-            self._set_battery_system_status()
+            try:
+                self._set_battery_system_status()
+            except Exception as e:
+                print(e)
             await asyncio.sleep(10)

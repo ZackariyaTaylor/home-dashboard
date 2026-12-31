@@ -2,7 +2,7 @@
 function MainDashboard() {
     return (
         <>
-            Main dashboard!
+            <h1>Home Dashboard</h1>
         </>
     )
 }

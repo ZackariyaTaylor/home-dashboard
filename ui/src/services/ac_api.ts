@@ -22,16 +22,28 @@ export interface AirConditionerStatus {
 }
 
 export async function getAcStatus(acUnit: string): Promise<AirConditionerStatus> {
-    const response = await fetch(`/air-conditioning/status/${acUnit}`, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-    });
+  const response = await fetch(`/air-conditioning/status/${acUnit}`, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
 
-    if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`Failed to get AC status for ${acUnit}: ${errorText}`);
-    }
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Failed to get AC status for ${acUnit}: ${errorText}`);
+  }
 
-    const data = await response.json();
-    return data;
+  const data = await response.json();
+  return data;
+}
+
+export async function setAcState(acUnit: string, state: string) {
+  const response = await fetch(`http://192.168.1.162:8001/air-conditioning/status/${acUnit}/${state}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(`Failed to set AC status for ${acUnit}: ${errorText}`);
+  }
 }
