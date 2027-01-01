@@ -6,6 +6,7 @@
 *.pem
 *.key
 secrets.*
+.VSCodeCounter*
 
 # ===== Node / React =====
 node_modules/
