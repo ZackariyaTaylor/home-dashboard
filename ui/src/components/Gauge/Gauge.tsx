@@ -5,6 +5,7 @@ interface GaugeProps {
     maxValue: number;
     minValue: number;
     currValue: number;
+    footerText: string;
 }
 
 const SECTIONS = [
@@ -66,7 +67,7 @@ function GaugePointer() {
     );
 }
 
-function Gauge({ maxValue, minValue, currValue }: GaugeProps) {
+function Gauge({ maxValue, minValue, currValue, footerText }: GaugeProps) {
 
     return (
         <div className={styles.gauge}>
@@ -80,7 +81,7 @@ function Gauge({ maxValue, minValue, currValue }: GaugeProps) {
                 <GaugeSections />
                 <GaugePointer />
             </GaugeContainer>
-            House load: {(currValue/1000).toFixed(2)} kW
+            {footerText}
         </div>
     );
 }

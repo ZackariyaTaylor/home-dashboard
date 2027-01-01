@@ -1,9 +1,9 @@
-import BatteryIcon from "../../components/BatteryIcon/BatteryIcon";
 import { useEffect, useState } from 'react';
 import { getSolarSystemStatus } from "../../services/energy_monitor_api";
 import ChartPanel from "../../components/ChartPanel/ChartPanel";
 import styles from "./EnergyDashboard.module.css";
-import EnergyFlow from "../../components/EnergyFlow/EnergyFlow";
+import DashboardTile from "../../components/DashboardTile/DashboardTile";
+import Gauge from "../../components/Gauge/Gauge";
 
 const formatter = new Intl.DateTimeFormat(undefined, {
     dateStyle: "medium",
@@ -50,20 +50,31 @@ function EnergyDashboard() {
 
     return (
         <div className={styles.energyDashboard}>
+            <h1>Energy Dashboard</h1>
             <div className={styles.topHalfDashboard}>
-                <BatteryIcon stateOfCharge={batterySoc} />
+                <DashboardTile>
+                    <Gauge maxValue={100} minValue={0} currValue={batterySoc} footerText={`State of Charge: ${(batterySoc).toFixed(2)} %`}></Gauge>
+                </DashboardTile>
+                <DashboardTile>
+                    <div className={styles.energyFlow}>
+                        <Gauge maxValue={13000} minValue={0} currValue={houseLoad} footerText={`House Load: ${(houseLoad/1000).toFixed(2)} kW`}></Gauge>
+                        <div>
+                            <p>Solar Input: {(solarInW / 1000).toFixed(2)} kW</p>
+                            <p>{batteryW > 0 ? (<>Battery Discharging</>) : (<>Battery Charging</>)}: {Math.abs(batteryW / 1000).toFixed(2)} kW</p>
+                        </div>
+                    </div>
+                </DashboardTile>
             </div>
             <div className={styles.bottomHalfDashboard}>
-                <EnergyFlow solarInW={solarInW} houseLoadW={houseLoad} batteryW={batteryW} />
-                <ChartPanel />
+                <DashboardTile>
+                    <ChartPanel></ChartPanel>
+                </DashboardTile>
             </div>
             <div className={styles.lastUpdated}>
-                <p>
                     Last updated: {" "}
-                    {lastUpdated === null ? "Never" : <time dateTime={new Date(lastUpdated).toISOString()}>
+                    {lastUpdated === null ? "never" : <time dateTime={new Date(lastUpdated).toISOString()}>
                         {formatter.format(lastUpdated)}
                     </time>}
-                </p>
             </div>
         </div>
     )
