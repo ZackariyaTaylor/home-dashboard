@@ -1,26 +1,29 @@
 .energyDashboard {
     display: flex;
+    height: 100%;
     flex-direction: column;
-    font-size: 1.4rem;
+    gap: 2rem;
+    overflow-y: auto;
 
     .topHalfDashboard {
-        min-height: 40dvh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
 
-    .bottomHalfDashboard {
-        flex: 1 0 auto;
+        flex: 1;
         display: flex;
-        justify-content: space-around;
-
-        @media (orientation: portrait) and (max-width: 767px) {
-            flex-direction: column;
+        gap: 2rem;
+        
+        .tile {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
         }
     }
 
+    .bottomHalfDashboard {
+        flex: 1;
+        display: flex;
+    }
+
     .lastUpdated {
-        font-size: 1rem;
+        flex: none;
     }
 }

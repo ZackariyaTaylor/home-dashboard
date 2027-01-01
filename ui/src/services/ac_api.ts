@@ -22,7 +22,7 @@ export interface AirConditionerStatus {
 }
 
 export async function getAcStatus(acUnit: string): Promise<AirConditionerStatus> {
-  const response = await fetch(`/air-conditioning/status/${acUnit}`, {
+  const response = await fetch(`/api/air-conditioning/status/${acUnit}`, {
     method: "GET",
     headers: { "Content-Type": "application/json" },
   });
@@ -37,7 +37,7 @@ export async function getAcStatus(acUnit: string): Promise<AirConditionerStatus>
 }
 
 export async function setAcState(acUnit: string, state: string) {
-  const response = await fetch(`/air-conditioning/status/${acUnit}/${state}`, {
+  const response = await fetch(`/api/air-conditioning/status/${acUnit}/${state}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
   });

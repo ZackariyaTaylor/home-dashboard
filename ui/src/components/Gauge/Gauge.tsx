@@ -1,19 +1,24 @@
 import { GaugeContainer, useGaugeState } from '@mui/x-charts/Gauge';
 import styles from "./Gauge.module.css";
 
+interface Sections {
+    to: number;
+    colour: string;
+}
+
 interface GaugeProps {
     maxValue: number;
     minValue: number;
     currValue: number;
+    footerText: string;
+    sections: Sections[];
 }
 
-const SECTIONS = [
-    { to: 0.5769, color: '#2e7d32' },
-    { to: 0.75, color: '#fbc02d' },
-    { to: 1, color: '#d32f2f' },
-];
+interface GaugeSectionsProps {
+    sections: Sections[];
+}
 
-function GaugeSections() {
+function GaugeSections({sections}: GaugeSectionsProps) {
     const { startAngle, endAngle, innerRadius, outerRadius, cx, cy } =
         useGaugeState();
 
@@ -24,8 +29,8 @@ function GaugeSections() {
 
     return (
         <g>
-            {SECTIONS.map((section, i) => {
-                const a0 = angleAt(i === 0 ? 0 : SECTIONS[i - 1].to);
+            {sections.map((section, i) => {
+                const a0 = angleAt(i === 0 ? 0 : sections[i - 1].to);
                 const a1 = angleAt(section.to);
                 const largeArc = a1 - a0 > Math.PI ? 1 : 0;
 
@@ -37,7 +42,7 @@ function GaugeSections() {
                     'Z',
                 ].join(' ');
 
-                return <path key={section.color} d={d} fill={section.color} />;
+                return <path key={section.colour} d={d} fill={section.colour} />;
             })}
         </g>
     );
@@ -66,7 +71,7 @@ function GaugePointer() {
     );
 }
 
-function Gauge({ maxValue, minValue, currValue }: GaugeProps) {
+function Gauge({ maxValue, minValue, currValue, footerText, sections }: GaugeProps) {
 
     return (
         <div className={styles.gauge}>
@@ -77,10 +82,10 @@ function Gauge({ maxValue, minValue, currValue }: GaugeProps) {
                 endAngle={110}
                 value={(currValue / (maxValue - minValue)) * 100}
             >
-                <GaugeSections />
+                <GaugeSections sections={sections}/>
                 <GaugePointer />
             </GaugeContainer>
-            House load: {(currValue/1000).toFixed(2)} kW
+            {footerText}
         </div>
     );
 }

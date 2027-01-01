@@ -24,7 +24,7 @@ export interface SolarSystemStatus {
 }
 
 export async function getSolarSystemStatus(): Promise<SolarSystemStatus> {
-    const response = await fetch(`/solar-system/status`, {
+    const response = await fetch(`/api/solar-system/status`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
     });
