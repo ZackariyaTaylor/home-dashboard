@@ -10,6 +10,18 @@ const formatter = new Intl.DateTimeFormat(undefined, {
     timeStyle: "medium",
 });
 
+const SECTIONS_LOAD = [
+    { to: 0.5769, colour: '#2e7d32' }, // rated/max = 7500/13000 = 0.5769
+    { to: 0.75, colour: '#fbc02d' },
+    { to: 1, colour: '#d32f2f' },
+];
+
+const SECTIONS_SOC = [
+    { to: 0.33, colour: '#d32f2f' },
+    { to: 0.67, colour: '#fbc02d' },
+    { to: 1, colour: '#2e7d32' },
+];
+
 function EnergyDashboard() {
     const [batterySoc, setBatterySoc] = useState(0);
     const [solarInW, setSolarInW] = useState(0);
@@ -53,11 +65,16 @@ function EnergyDashboard() {
             <h1>Energy Dashboard</h1>
             <div className={styles.topHalfDashboard}>
                 <DashboardTile>
-                    <Gauge maxValue={100} minValue={0} currValue={batterySoc} footerText={`State of Charge: ${(batterySoc).toFixed(2)} %`}></Gauge>
+                    <div className={styles.tile}>
+                        <Gauge maxValue={100} minValue={0} currValue={batterySoc} footerText={`State of Charge: ${(batterySoc).toFixed(2)} %`} sections={SECTIONS_SOC}></Gauge>
+                        <div>
+                            Time until charged: null
+                        </div>
+                    </div>
                 </DashboardTile>
                 <DashboardTile>
-                    <div className={styles.energyFlow}>
-                        <Gauge maxValue={13000} minValue={0} currValue={houseLoad} footerText={`House Load: ${(houseLoad/1000).toFixed(2)} kW`}></Gauge>
+                    <div className={styles.tile}>
+                        <Gauge maxValue={13000} minValue={0} currValue={houseLoad} footerText={`House Load: ${(houseLoad / 1000).toFixed(2)} kW`} sections={SECTIONS_LOAD}></Gauge>
                         <div>
                             <p>Solar Input: {(solarInW / 1000).toFixed(2)} kW</p>
                             <p>{batteryW > 0 ? (<>Battery Discharging</>) : (<>Battery Charging</>)}: {Math.abs(batteryW / 1000).toFixed(2)} kW</p>
@@ -71,10 +88,10 @@ function EnergyDashboard() {
                 </DashboardTile>
             </div>
             <div className={styles.lastUpdated}>
-                    Last updated: {" "}
-                    {lastUpdated === null ? "never" : <time dateTime={new Date(lastUpdated).toISOString()}>
-                        {formatter.format(lastUpdated)}
-                    </time>}
+                Last updated: {" "}
+                {lastUpdated === null ? "never" : <time dateTime={new Date(lastUpdated).toISOString()}>
+                    {formatter.format(lastUpdated)}
+                </time>}
             </div>
         </div>
     )

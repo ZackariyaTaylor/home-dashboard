@@ -10,8 +10,8 @@
         flex: 1;
         display: flex;
         gap: 2rem;
-
-        .energyFlow {
+        
+        .tile {
             display: flex;
             align-items: center;
             justify-content: space-around;
